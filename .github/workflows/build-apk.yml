@@ -1,5 +1,4 @@
 
-
 name: Gerar APK My Macros
 
 on:
@@ -23,11 +22,10 @@ jobs:
 
       - name: Preparar Android
         uses: android-actions/setup-android@v3
-        with:
-          packages: |
-            platform-tools
-            platforms;android-35
-            build-tools;35.0.0
+
+      - name: Instalar pacotes Android
+        run: |
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Preparar Gradle
         uses: gradle/actions/setup-gradle@v4
