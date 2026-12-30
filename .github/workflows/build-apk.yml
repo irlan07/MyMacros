@@ -1,3 +1,5 @@
+
+
 name: Gerar APK My Macros
 
 on:
@@ -21,6 +23,11 @@ jobs:
 
       - name: Preparar Android
         uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
 
       - name: Preparar Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -28,7 +35,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extrair projeto
-        run: unzip MyMacros-Android-Project.zip
+        run: unzip -o MyMacros-Android-Project.zip
 
       - name: Compilar aplicativo
         run: gradle -p MyMacros assembleDebug
